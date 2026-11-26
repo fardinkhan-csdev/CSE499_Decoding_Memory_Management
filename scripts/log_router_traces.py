@@ -22,16 +22,12 @@ def main():
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 
-    load_kwargs = {"device_map": "auto", "torch_dtype": torch.float16}
-    try:
-        from transformers import BitsAndBytesConfig
-        load_kwargs["quantization_config"] = BitsAndBytesConfig(
-            load_in_8bit=True,
-            llm_int8_enable_fp32_cpu_offload=True,
-        )
-        print("Using 8-bit bitsandbytes quantization (forces real offloading on 8GB VRAM).")
-    except Exception as e:
-        print(f"bitsandbytes not used ({e}); falling back to float16 device_map='auto'.")
+    load_kwargs = {
+        "device_map": "auto",
+        "dtype": torch.float16,
+        "offload_folder": r"D:\hf_cache\offload",
+        "max_memory": {0: "5GiB", "cpu": "4GiB"},
+    }
 
     model = AutoModelForCausalLM.from_pretrained(MODEL_ID, **load_kwargs)
     model.eval()

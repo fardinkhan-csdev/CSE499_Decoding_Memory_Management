@@ -9,9 +9,9 @@
 
 ### On-Slide Content
 - **Target Problem:** Mixture-of-Experts (MoE) LLMs activate only a small subset of experts per token, but their full expert pool exceeds consumer GPU VRAM.
-- **Core Idea:** Build an **exact-routing, cost-aware expert-cache runtime** for CPU-RAM → GPU-VRAM offloading.
-- **Key Constraint:** Preserves 100% of original router decisions $S(l,t)$ and generated output (zero accuracy loss).
-- **Primary Objective:** Minimize decoding latency (TPOT) and PCIe transfer traffic under a tight, dynamically shrinking VRAM budget (8GB RTX 5060).
+- **Core Idea:** Build a **routing-exact, cost-aware expert-cache runtime** for CPU-RAM → GPU-VRAM offloading.
+- **Routing-Exact:** Preserves 100% of original router decisions $S(l,t)$ and top-k expert selections.
+- **Primary Objective:** Minimize decoding latency (TPOT) and PCIe transfer traffic under a tight, dynamically shrinking VRAM budget (8GB RTX 5060, `OLMoE-1B-7B` INT8 ~6.9GB).
 
 > **Speaker Notes:**  
 > "Our project focuses on speeding up Mixture-of-Experts LLM decoding on consumer hardware. Because all experts don't fit in 8GB VRAM, missing experts must be fetched from CPU RAM over PCIe, stalling generation. We are designing a cost-aware cache policy that decides what to keep, evict, and prefetch without changing the model's output."
@@ -40,10 +40,10 @@
 ### On-Slide Content
 | Approach / Paper | Core Idea | Limitation / Gap |
 |---|---|---|
-| **Static / Reactive Offloading** (`llama.cpp`, `vLLM`) | Pin hot experts or use LRU/LFU eviction | Reactive misses stall decode critical path |
-| **Trace-Based Prefetching** (*MoE-Infinity*, *ProMoE*) | Predict future experts using activation traces | Focuses on hit rate; ignores false-prefetch PCIe cost |
-| **Bandwidth-Aware Scheduling** (*LayerScope*, *PreScope*, *FineMoE*) | Cross-layer scheduling & fine-grained caching | Assumes static cache budgets; separate prefetch/eviction rules |
-| **Our Work (CSE499)** | **Unified Benefit–Cost Policy** | **Single equation for retention, eviction, and prefetching under shrinking VRAM** |
+| **ProMoE (2024)** | Learned predictor + proactive fetching | Evaluated on static cache; does not model shrinking VRAM |
+| **HybriMoE (2025)** | Impact-driven prefetch + CPU–GPU scheduling | Targets hybrid execution rather than single-GPU shrinking cache |
+| **FineMoE (EuroSys 2026) & LayerScope (ICS 2026)** | Semantic/cross-layer scheduling & cost-aware prefetch | Assumes fixed cache budgets; separate eviction & prefetch rules |
+| **Our Work (CSE499)** | **Unified Time-Equivalent Cost Model $V(e,v) > 0$** | **Joint admission, eviction & prefetching under shrinking 8GB VRAM** |
 
 > **Speaker Notes:**  
 > "Existing systems either rely on reactive LRU caching or use separate heuristics for prefetching and eviction. Recent 2025–2026 works like LayerScope and FineMoE address PCIe contention, but they don't unify retention, eviction, and prefetching into a single cost-aware rule—nor do they model shrinking VRAM as the KV cache grows."
@@ -55,10 +55,9 @@
 
 ### On-Slide Content
 - **Memory Hierarchy:** CPU RAM (full quantized expert pool) $\xrightarrow{\text{async PCIe}}$ GPU VRAM (dense weights + KV cache + expert cache $C(l,t)$).
-- **Unified Decision Rule:** Retain or prefetch expert $e$ only when:
-  $$\text{benefit}(e) > \text{cost}(e)$$
-  - $\text{benefit}(e) = P(e\text{ used soon}) \times \text{expected miss stall}(e)$
-  - $\text{cost}(e) = \text{transfer cost}(e) + \text{eviction cost}(e) + \text{false-prefetch cost}(e)$
+- **Unified Decision Rule:** Admit or prefetch expert $e$ replacing $v$ only when:
+  $$V(e, v) = P_e \cdot T_{\text{stall}} - T_{\text{unhidden}} - \lambda_w(1 - P_e)B_e - T_{\text{regret}}(v) > 0$$
+  All terms in time-equivalent cost, subject to $\sum \text{size}(e) \leq B_{\text{expert}}(t)$ (shrinks as KV cache grows).
 - **Evaluation Methodology:**
   1. **Trace Collection:** Instrument `OLMoE-1B-7B` on RTX 5060 (8GB VRAM / 16GB RAM) to log exact router selections $S(l,t)$ and real PCIe transfer times.
   2. **Trace-Driven Simulator:** Benchmark `Cost-Aware` vs. `LRU`, `LFU`, `Static Hot`, and `Naive Prefetch` across cache budgets (25%, 50%, 75%).
