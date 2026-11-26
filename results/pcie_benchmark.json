@@ -1,0 +1,118 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "vram_gb": 7.96,
+  "benchmarks": [
+    {
+      "size_mb": 1,
+      "pinned": false,
+      "avg_ms": 0.4084,
+      "p50_ms": 0.3963,
+      "p95_ms": 0.577,
+      "bandwidth_gb_s": 2.39
+    },
+    {
+      "size_mb": 1,
+      "pinned": true,
+      "avg_ms": 0.2038,
+      "p50_ms": 0.1582,
+      "p95_ms": 0.2745,
+      "bandwidth_gb_s": 4.79
+    },
+    {
+      "size_mb": 2,
+      "pinned": false,
+      "avg_ms": 0.7339,
+      "p50_ms": 0.6252,
+      "p95_ms": 1.4287,
+      "bandwidth_gb_s": 2.66
+    },
+    {
+      "size_mb": 2,
+      "pinned": true,
+      "avg_ms": 0.3567,
+      "p50_ms": 0.2898,
+      "p95_ms": 0.6291,
+      "bandwidth_gb_s": 5.48
+    },
+    {
+      "size_mb": 4,
+      "pinned": false,
+      "avg_ms": 1.6463,
+      "p50_ms": 1.2942,
+      "p95_ms": 3.2325,
+      "bandwidth_gb_s": 2.37
+    },
+    {
+      "size_mb": 4,
+      "pinned": true,
+      "avg_ms": 0.6101,
+      "p50_ms": 0.4971,
+      "p95_ms": 1.5708,
+      "bandwidth_gb_s": 6.4
+    },
+    {
+      "size_mb": 8,
+      "pinned": false,
+      "avg_ms": 2.6174,
+      "p50_ms": 2.4623,
+      "p95_ms": 3.7363,
+      "bandwidth_gb_s": 2.98
+    },
+    {
+      "size_mb": 8,
+      "pinned": true,
+      "avg_ms": 0.8004,
+      "p50_ms": 0.7302,
+      "p95_ms": 1.5782,
+      "bandwidth_gb_s": 9.76
+    },
+    {
+      "size_mb": 16,
+      "pinned": false,
+      "avg_ms": 5.6637,
+      "p50_ms": 5.7615,
+      "p95_ms": 6.5154,
+      "bandwidth_gb_s": 2.76
+    },
+    {
+      "size_mb": 16,
+      "pinned": true,
+      "avg_ms": 1.5424,
+      "p50_ms": 1.3627,
+      "p95_ms": 2.4447,
+      "bandwidth_gb_s": 10.13
+    },
+    {
+      "size_mb": 32,
+      "pinned": false,
+      "avg_ms": 11.8001,
+      "p50_ms": 11.4166,
+      "p95_ms": 14.2739,
+      "bandwidth_gb_s": 2.65
+    },
+    {
+      "size_mb": 32,
+      "pinned": true,
+      "avg_ms": 3.3434,
+      "p50_ms": 2.7467,
+      "p95_ms": 4.8003,
+      "bandwidth_gb_s": 9.35
+    },
+    {
+      "size_mb": 64,
+      "pinned": false,
+      "avg_ms": 28.4717,
+      "p50_ms": 26.0307,
+      "p95_ms": 42.0459,
+      "bandwidth_gb_s": 2.2
+    },
+    {
+      "size_mb": 64,
+      "pinned": true,
+      "avg_ms": 6.5699,
+      "p50_ms": 6.5049,
+      "p95_ms": 7.4591,
+      "bandwidth_gb_s": 9.51
+    }
+  ]
+}
