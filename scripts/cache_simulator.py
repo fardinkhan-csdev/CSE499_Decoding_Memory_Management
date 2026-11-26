@@ -2,8 +2,10 @@ import json
 from collections import OrderedDict, Counter
 from pathlib import Path
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
 def load_pcie_latency_ms(expert_size_mb: float = 4.0, pinned: bool = True) -> float:
-    bench_file = Path(r"D:\Decoding Memory Management\results\pcie_benchmark.json")
+    bench_file = ROOT_DIR / "results" / "pcie_benchmark.json"
     if bench_file.exists():
         with open(bench_file) as f:
             data = json.load(f)
@@ -134,7 +136,7 @@ def run_policy(trace_steps, capacity: int, transfer_ms: float, policy: str, shri
     }
 
 def main():
-    trace_file = Path(r"D:\Decoding Memory Management\traces\olmoe_traces.json")
+    trace_file = ROOT_DIR / "traces" / "olmoe_traces.json"
     if not trace_file.exists():
         print(f"Trace file not found at {trace_file}.")
         print("Run `python scripts/log_router_traces.py` first to collect real OLMoE traces.")
@@ -165,7 +167,7 @@ def main():
         all_results[domain] = domain_res
         print()
 
-    out_file = Path(r"D:\Decoding Memory Management\results\sim_results.json")
+    out_file = ROOT_DIR / "results" / "sim_results.json"
     out_file.parent.mkdir(parents=True, exist_ok=True)
     with open(out_file, "w") as f:
         json.dump(all_results, f, indent=2)

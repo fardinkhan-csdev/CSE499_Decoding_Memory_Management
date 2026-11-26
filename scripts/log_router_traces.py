@@ -84,7 +84,7 @@ def main():
     for h in hooks:
         h.remove()
 
-    out_dir = Path(r"D:\Decoding Memory Management\traces")
+    out_dir = Path(__file__).resolve().parent.parent / "traces"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "olmoe_traces.json"
     with open(out_file, "w") as f:

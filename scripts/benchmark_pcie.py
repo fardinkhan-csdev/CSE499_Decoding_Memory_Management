@@ -54,7 +54,7 @@ def main():
             results.append(res)
             print(f"{res['size_mb']:>8} | {str(res['pinned']):>6} | {res['avg_ms']:>8.3f} | {res['p50_ms']:>8.3f} | {res['p95_ms']:>8.3f} | {res['bandwidth_gb_s']:>8.2f}")
 
-    out_dir = Path(r"D:\Decoding Memory Management\results")
+    out_dir = Path(__file__).resolve().parent.parent / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "pcie_benchmark.json"
     with open(out_file, "w") as f:
