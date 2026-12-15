@@ -1,0 +1,51 @@
+{
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "num_layers": 16,
+  "num_kv_heads": 16,
+  "head_dim": 128,
+  "dtype": "float16",
+  "measurements": [
+    {
+      "seq_len": 64,
+      "kv_cache_mb": 8.0,
+      "kb_per_token": 128.0,
+      "remaining_vram_mb": 8142.56
+    },
+    {
+      "seq_len": 128,
+      "kv_cache_mb": 15.5,
+      "kb_per_token": 124.0,
+      "remaining_vram_mb": 8135.06
+    },
+    {
+      "seq_len": 256,
+      "kv_cache_mb": 31.0,
+      "kb_per_token": 124.0,
+      "remaining_vram_mb": 8119.56
+    },
+    {
+      "seq_len": 512,
+      "kv_cache_mb": 62.0,
+      "kb_per_token": 124.0,
+      "remaining_vram_mb": 8088.56
+    },
+    {
+      "seq_len": 1024,
+      "kv_cache_mb": 124.0,
+      "kb_per_token": 124.0,
+      "remaining_vram_mb": 8026.56
+    },
+    {
+      "seq_len": 2048,
+      "kv_cache_mb": 248.0,
+      "kb_per_token": 124.0,
+      "remaining_vram_mb": 7902.56
+    },
+    {
+      "seq_len": 4096,
+      "kv_cache_mb": 496.0,
+      "kb_per_token": 124.0,
+      "remaining_vram_mb": 7654.56
+    }
+  ]
+}

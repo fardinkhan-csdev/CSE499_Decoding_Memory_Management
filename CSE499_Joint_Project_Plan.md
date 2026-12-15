@@ -27,18 +27,17 @@ Testing across **both** accessible cloud and consumer hardware so results are pr
 
 ---
 
-## 3. Unified Benefit–Cost Policy (Core Mechanism)
-Unlike prior work that treats eviction and prefetching separately or ignores false-prefetch PCIe overhead, we use a **single unified decision rule**:
+## 3. System Architecture & Unified Benefit–Cost Policy
+Our runtime integrates a **4-stage execution pipeline** where every decision is expressed in **time-equivalent units (ms)** under a dynamically shrinking VRAM budget:
 
-$$\text{Retain or Prefetch Expert } e \iff \text{benefit}(e) > \text{cost}(e)$$
-
-- $\text{benefit}(e) = P(\text{used soon}) \times \text{expected miss stall}(e)$
-- $\text{cost}(e) = \text{transfer}(e) + \text{eviction}(e) + \text{false-prefetch}(e)$
-
-### Why This Solves the Gap
-1. **Shrinking VRAM Awareness:** As the KV cache grows per token, available expert-cache capacity $C(l,t)$ shrinks dynamically; the policy naturally tightens retention/prefetch thresholds.
-2. **False-Prefetch Penalty:** Prevents PCIe saturation and cache pollution by charging for wasted transfers.
-3. **Async Overlap:** Non-blocking CPU → GPU transfers (`non_blocking=True`) overlap with layer $\ell$ computation.
+1. **Decode Step (Layer $\ell$ on GPU):** Executes attention + MoE layer $\ell$ using cached experts in GPU VRAM. On a miss, falls back to a synchronous copy from pinned CPU RAM (`pin_memory=True`) and records miss stall $T_{\text{stall}}$. Emits hidden state $h_\ell$ and router selection $S_\ell$.
+2. **Predictor (Lightweight Lookahead for Layer $\ell+1$):** Uses either a zero-compute cross-layer transition table $P(e_{\ell+1} \mid S_\ell)$ (built from routing traces) or a tiny 1-layer linear probe $W_\ell h_\ell$ to output calibrated probabilities $P(e)$ for top-$K$ candidate experts at layer $\ell+1$.
+3. **Prefetcher (Benefit–Cost Filtered, Async CUDA Stream):** Evaluates net prefetch value in **ms** for each candidate expert $e$ not in VRAM:
+   $$V_{\text{prefetch}}(e) = P(e) \cdot T_{\text{stall}} - T_{\text{unhidden}} - \lambda_w (1 - P(e)) \cdot T_{\text{xfer}}$$
+   where $T_{\text{unhidden}} = \max(0,\, T_{\text{xfer}} - T_{\text{compute}}(\ell))$ is PCIe time not hidden behind layer $\ell$ compute, and $\lambda_w (1 - P(e)) T_{\text{xfer}}$ penalizes wasted PCIe bandwidth. Only experts with $V_{\text{prefetch}}(e) > 0$ are queued onto an async CUDA copy stream (`non_blocking=True`), capped by $T_{\text{compute}}(\ell)$.
+4. **Expert Cache (Dynamic Budget & Regret Eviction):** At decode step $t$, available expert-cache VRAM shrinks as the KV cache grows:
+   $$B_{\text{expert}}(t) = V_{\text{total}} - V_{\text{dense}} - V_{\text{KV}}(t)$$
+   Each cached expert $v$ has retention value $V_{\text{retain}}(v) = P_{\text{use}}(v) \cdot T_{\text{stall}}$. When $V_{\text{KV}}(t)$ shrinks $B_{\text{expert}}(t)$ or a new expert $e$ needs space, the lowest-$V_{\text{retain}}(v)$ expert is evicted—and a prefetched expert $e$ is admitted only if $V_{\text{prefetch}}(e) > V_{\text{retain}}(v)$.
 
 ---
 
