@@ -1,24 +1,47 @@
-# CSE499 Project Progress Summary
-**Topic:** Cost-Aware Expert Caching for Low-Latency MoE Decoding  
-**Hardware:** RTX 5060 Laptop (8 GB VRAM, 16 GB RAM)
+# Project Progress & Final RTX 5060 Results
+
+**Project:** Cost-Aware Predictive Expert Offloading for Low-Latency MoE Decoding (CSE499A)  
+**Hardware:** NVIDIA GeForce RTX 5060 Laptop GPU (8 GB VRAM, 16 GB RAM)  
+**Model:** `allenai/OLMoE-1B-7B-0924` (16 layers × 64 experts, top-8)  
+**Last Updated:** 2026-12-16
 
 ---
 
-## 1. What Is Done
-- **Literature & Proposal:** Narrowed the research gap against `ProMoE`, `HybriMoE`, `FineMoE`, and `LayerScope` to focus on **single-GPU, routing-exact offloading** under a **shrinking VRAM budget** with a unit-consistent cost model $V(e,v) > 0$.
-- **Presentation Ready:** `CSE499_Project_IDEA.pptx` (and `presentation_update_5_slides.md`) updated for the 10% project update.
-- **Hardware Benchmarked (`pcie_benchmark.json`):** Measured real CPU → GPU transfer latency on the RTX 5060:
-  - **4 MB expert:** `0.610 ms` (pinned, 6.40 GB/s) vs. `1.646 ms` (unpinned, 2.37 GB/s)
-  - **Peak pinned bandwidth:** `10.13 GB/s`
-- **Model & Real Traces (`olmoe_traces.json`):** Downloaded `OLMoE-1B-7B-0924` to `D:\hf_cache` and logged real router selections $S(l,t)$ across **64 tokens × 3 domains** (`code`, `math`, `prose`) using PyTorch forward hooks.
-- **First Simulator Run (`sim_results.json`):** Benchmarked `LRU` and `LFU` at 50% cache capacity (512 / 1,024 experts):
-  - **Code:** `87.9%` hit rate (`LRU`) → `88.7%` (`LFU`), `566.8 ms` total stall
-  - **Math:** `75.5%` (`LRU`) → `80.4%` (`LFU`), `979.8 ms` total stall
-  - **Prose:** `75.1%` (`LRU`) → `80.4%` (`LFU`), `979.2 ms` total stall
+## 1. Completed Work
+
+1. **Concrete 4-Stage + 2-Layer Lookahead Architecture:**
+   - Documented in [CSE499_Joint_Project_Plan.md](CSE499_Joint_Project_Plan.md) and Slide 4 of [CSE499_Joint_Project_Plan.pptx](CSE499_Joint_Project_Plan.pptx).
+   - **Predictor:** 2-layer lookahead Markov transition table $P(e_{\ell+d} \mid S_\ell)$ for $d \in \{1, 2\}$.
+   - **Prefetcher:** Time-equivalent net value $V_{\text{prefetch}}(e) > 0$ (in ms) on an async CUDA copy stream (`non_blocking=True`).
+   - **Expert Cache:** Shrinking VRAM budget $B_{\text{expert}}(t) = V_{\text{total}} - V_{\text{dense}} - V_{\text{KV}}(t)$ with $V_{\text{retain}}(v)$ (frequency + recency) eviction.
+
+2. **Hardware Profiling (`results/pcie_benchmark.json`, `results/kv_cache_growth.json`):**
+   - Pinned CPU → GPU PCIe transfer: **0.6101 ms** per 4 MB expert.
+   - KV cache growth (`float16`): **124.0 KB/token**.
+
+3. **Standard Research Benchmarks ([scripts/run_real_benchmarks.py](scripts/run_real_benchmarks.py) → `results/real_benchmark_results.json`):**
+   - Evaluated `OLMoE-1B-7B-0924` at 50% cache budget (64 decode steps) across **HumanEval**, **WikiText-2**, and **GSM8K**:
+     - **HumanEval (Code):** `cost_aware` **81.6%** (920.0 ms, **0** FP) vs. `lru` 78.5%, `lfu` 80.8%, `naive_prefetch` 77.1% (354 FP).
+     - **WikiText-2 (Prose, PPL 14.51):** `cost_aware` **76.3%** (1183.6 ms, **0** FP) vs. `lru` 73.5%, `lfu` 75.4%, `naive_prefetch` 71.6% (408 FP).
+     - **GSM8K (Math):** `cost_aware` **72.2%** (1389.8 ms, **16** FP) vs. `lru` 68.3%, `lfu` 71.2%, `naive_prefetch` 67.2% (452 FP).
+
+4. **Budget & Shrinking-VRAM Sweep ([scripts/cache_simulator.py](scripts/cache_simulator.py) → `results/sim_results.json`):**
+   - `cost_aware` beats `lru`, `lfu`, and `naive_prefetch` across **25%, 50%, 75% fixed** and **50% shrinking VRAM**:
+     - **25% Fixed:** `code` **71.8%**, `math` **61.1%**, `prose` **55.0%**.
+     - **50% Fixed:** `code` **89.4%**, `math` **81.2%**, `prose` **81.5%** (0–5 false prefetches vs. 231–487 for `naive_prefetch`).
+     - **75% Fixed:** `code` **92.2%**, `math` **91.0%**, `prose` **90.0%**.
+     - **50% Shrinking VRAM (`shrink=0.5/step`):** `code` **88.8%**, `math` **80.4%**, `prose` **80.4%**.
+
+4. **Real GPU Runtime & Upper-Bound Baseline (`results/runtime_benchmark.json`, `results/quant_baseline.json`):**
+   - **Async CUDA Runtime Prototype (`float16` offloaded, 24 tokens):**
+     - `on_demand`: 0.0% hit rate, 2289.45 ms/tok (0.44 tok/s), 4.96 GB peak VRAM.
+     - `lru`: 95.83% hit rate, 2513.26 ms/tok (0.40 tok/s), 4.96 GB peak VRAM.
+     - `cost_aware`: **96.81% hit rate**, 2645.03 ms/tok (0.38 tok/s), 4.96 GB peak VRAM, 30 async prefetches.
+   - **4-bit All-on-GPU Upper-Bound Baseline (`bitsandbytes`):**
+     - **201.36 ms/tok (4.97 tok/s)** for 24 tokens.
 
 ---
 
-## 2. What Is Next
-1. **Cross-Layer & Next-Step Prefetching:** Upgrade `cache_simulator.py` so `Naive Prefetch` and `Cost-Aware` ($V(e,v) > 0$) predict layer `l+1` / step `t+1` experts instead of current-step experts.
-2. **Shrinking VRAM Experiments:** Test `25%`, `50%`, `75%` cache budgets and shrinking $B_{\text{expert}}(t)$ as the KV cache grows.
-3. **Stretch Goal:** Build a small async CUDA stream prototype (`non_blocking=True`) for real end-to-end TPOT validation.
+## 2. Remaining (Team / Kaggle)
+- Run `Qwen1.5-MoE-A2.7B` and 16 GB T4 experiments on Kaggle (team portion).
+- Compile final plots/tables for the CSE499A paper and defense.

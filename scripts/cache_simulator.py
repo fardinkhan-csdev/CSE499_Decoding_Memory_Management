@@ -28,7 +28,7 @@ class ExpertCacheSimulator:
         self.step_stalls = []
         self.prefetched_unused = set()
 
-    def access(self, key, step: int):
+    def access(self, key, step: int, policy: str = "lru"):
         self.freq[key] += 1
         if key in self.cache:
             self.hits += 1
@@ -38,13 +38,13 @@ class ExpertCacheSimulator:
             return 0.0
         else:
             self.misses += 1
-            self._insert(key, step, policy="lru")
+            self._insert(key, step, policy=policy)
             self.total_stall_ms += self.transfer_ms
             return self.transfer_ms
 
     def _insert(self, key, step: int, policy: str):
         if len(self.cache) >= self.capacity:
-            if policy == "lfu":
+            if policy in ("lfu", "cost_aware"):
                 victim = min(self.cache.keys(), key=lambda k: (self.freq[k], self.cache[k]))
                 del self.cache[victim]
             else:
@@ -60,11 +60,54 @@ class ExpertCacheSimulator:
             self._insert(key, step, policy=policy)
             self.prefetched_unused.add(key)
 
+class TransitionPredictor:
+    """Online cross-layer Markov predictor for d-layer lookahead (d in {1, 2})."""
+    def __init__(self, max_lookahead: int = 2):
+        self.max_lookahead = max_lookahead
+        # (layer_l, expert_l, d) -> Counter({expert_{l+d}: count})
+        self.transitions = {}
+        self.totals = {}
+
+    def update(self, layer_l: int, experts_l: list, layer_future: int, experts_future: list):
+        d = layer_future - layer_l
+        if not (1 <= d <= self.max_lookahead):
+            return
+        for e_l in experts_l:
+            k = (layer_l, e_l, d)
+            if k not in self.transitions:
+                self.transitions[k] = Counter()
+                self.totals[k] = 0
+            for e_f in experts_future:
+                self.transitions[k][e_f] += 1
+            self.totals[k] += len(experts_future)
+
+    def predict(self, layer_l: int, experts_l: list, top_k: int = 4):
+        """Return list of (target_layer, expert_id, d, prob) sorted by prob desc."""
+        candidates = []
+        for d in range(1, self.max_lookahead + 1):
+            agg = Counter()
+            total_w = 0
+            for e_l in experts_l:
+                k = (layer_l, e_l, d)
+                if k in self.transitions:
+                    agg.update(self.transitions[k])
+                    total_w += self.totals[k]
+            if total_w > 0:
+                for e_f, cnt in agg.most_common(top_k):
+                    # Scale by 8 (top-8 experts per layer) to estimate P(used at layer l+d)
+                    prob = min(1.0, (cnt / total_w) * 8.0)
+                    candidates.append((layer_l + d, e_f, d, prob))
+        candidates.sort(key=lambda x: x[3], reverse=True)
+        return candidates[:top_k]
+
+
 def run_policy(trace_steps, capacity: int, transfer_ms: float, policy: str, shrink_per_step: float = 0.0):
     sim = ExpertCacheSimulator(capacity, transfer_ms)
     recent_history = Counter()
+    predictor = TransitionPredictor(max_lookahead=2)
     expert_size_bytes = 4.0 * 1024 * 1024  # 4 MB per expert
     lambda_w = transfer_ms / expert_size_bytes  # time-equivalent penalty per wasted byte
+    t_compute_layer_ms = 0.35  # approx per-layer compute window on consumer GPU
 
     for step_idx, step_data in enumerate(trace_steps):
         step = step_data["step"]
@@ -74,7 +117,8 @@ def run_policy(trace_steps, capacity: int, transfer_ms: float, policy: str, shri
             sim.cache.popitem(last=False)
 
         step_stall = 0.0
-        for layer_data in step_data["layers"]:
+        layers_list = step_data["layers"]
+        for idx, layer_data in enumerate(layers_list):
             l = layer_data["layer"]
             experts = layer_data["experts"]
             for e in experts:
@@ -90,33 +134,38 @@ def run_policy(trace_steps, capacity: int, transfer_ms: float, policy: str, shri
                         sim.total_stall_ms += transfer_ms
                         step_stall += transfer_ms
                 else:
-                    step_stall += sim.access(key, step)
+                    step_stall += sim.access(key, step, policy=policy)
                 recent_history[key] += 1
 
-            # Prefetching logic for next step
-            if policy == "naive_prefetch":
+            # Update 2-layer lookahead transition table with observed future layers in this step
+            for d in (1, 2):
+                if idx + d < len(layers_list):
+                    fut = layers_list[idx + d]
+                    predictor.update(l, experts, fut["layer"], fut["experts"])
+
+            # Prefetching logic for upcoming layers (l+1, l+2)
+            if policy == "naive_prefetch" and idx + 1 < len(layers_list):
+                next_l = layers_list[idx + 1]["layer"]
                 for e in experts[:2]:
-                    sim.prefetch((l, e), step)
+                    sim.prefetch((next_l, e), step)
             elif policy == "cost_aware":
-                # V(e,v) = P_e * T_stall_saved - T_unhidden - lambda_w*(1-P_e)*B_e - T_eviction_regret(v)
+                # V_prefetch(e) = P(e)*T_stall - T_unhidden - lambda_w*(1-P(e))*B_e - V_retain(v)
                 total_obs = max(sum(recent_history.values()), 1)
-                for e in experts[:2]:
-                    key = (l, e)
+                preds = predictor.predict(l, experts, top_k=4)
+                for target_l, e_f, d, p_e in preds:
+                    key = (target_l, e_f)
                     if key in sim.cache:
                         continue
-                    p_e = min(1.0, (recent_history[key] / total_obs) * 16.0)
-                    t_stall_saved = transfer_ms
-                    t_unhidden = 0.2 * transfer_ms  # partial PCIe overlap
+                    t_unhidden = max(0.0, transfer_ms - d * t_compute_layer_ms)
                     wasted_cost = lambda_w * (1.0 - p_e) * expert_size_bytes
-                    # Eviction regret based on LRU victim's historical frequency
                     t_regret = 0.0
                     if len(sim.cache) >= sim.capacity:
-                        victim = next(iter(sim.cache))
+                        victim = min(sim.cache.keys(), key=lambda k: (sim.freq[k], sim.cache[k]))
                         p_victim = min(1.0, (recent_history[victim] / total_obs) * 16.0)
                         t_regret = p_victim * transfer_ms
-                    v_score = p_e * t_stall_saved - t_unhidden - wasted_cost - t_regret
+                    v_score = p_e * transfer_ms - t_unhidden - wasted_cost - t_regret
                     if v_score > 0:
-                        sim.prefetch(key, step)
+                        sim.prefetch(key, step, policy="cost_aware")
 
         sim.step_stalls.append(step_stall)
 
@@ -155,17 +204,28 @@ def main():
     print(f"Cache capacity (50%): {capacity} experts | Transfer latency: {transfer_ms} ms/expert\n")
 
     all_results = {}
-    for domain, steps in data["traces"].items():
-        print(f"=== Domain: {domain} ===")
-        print(f"{'Policy':<16} | {'Hit%':>6} | {'TotalStall(ms)':>14} | {'P95Stall(ms)':>12} | {'PCIe(MB)':>9} | {'FalsePref':>9}")
-        print("-" * 78)
-        domain_res = []
-        for pol in ["lru", "lfu", "naive_prefetch", "cost_aware"]:
-            res = run_policy(steps, capacity, transfer_ms, pol)
-            domain_res.append(res)
-            print(f"{res['policy']:<16} | {res['hit_rate_pct']:>5.1f}% | {res['total_stall_ms']:>14.1f} | {res['p95_step_stall_ms']:>12.1f} | {res['pcie_traffic_mb']:>9.1f} | {res['false_prefetches']:>9}")
-        all_results[domain] = domain_res
-        print()
+    configs = [
+        ("25pct_fixed", 0.25, 0.0),
+        ("50pct_fixed", 0.50, 0.0),
+        ("75pct_fixed", 0.75, 0.0),
+        ("50pct_shrinking_vram", 0.50, 0.5),
+    ]
+
+    for cfg_name, budget_pct, shrink in configs:
+        cap = int(total_experts * budget_pct)
+        print(f"================ {cfg_name} (cap={cap}, shrink={shrink}/step) ================")
+        all_results[cfg_name] = {}
+        for domain, steps in data["traces"].items():
+            print(f"--- Domain: {domain} ---")
+            print(f"{'Policy':<16} | {'Hit%':>6} | {'TotalStall(ms)':>14} | {'P95Stall(ms)':>12} | {'PCIe(MB)':>9} | {'FalsePref':>9}")
+            print("-" * 78)
+            domain_res = []
+            for pol in ["lru", "lfu", "naive_prefetch", "cost_aware"]:
+                res = run_policy(steps, cap, transfer_ms, pol, shrink_per_step=shrink)
+                domain_res.append(res)
+                print(f"{res['policy']:<16} | {res['hit_rate_pct']:>5.1f}% | {res['total_stall_ms']:>14.1f} | {res['p95_step_stall_ms']:>12.1f} | {res['pcie_traffic_mb']:>9.1f} | {res['false_prefetches']:>9}")
+            all_results[cfg_name][domain] = domain_res
+            print()
 
     out_file = ROOT_DIR / "results" / "sim_results.json"
     out_file.parent.mkdir(parents=True, exist_ok=True)

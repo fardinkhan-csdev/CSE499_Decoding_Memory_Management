@@ -1,0 +1,32 @@
+{
+  "code": {
+    "lookahead_2": {
+      "policy": "cost_aware",
+      "hit_rate_pct": 89.38,
+      "total_stall_ms": 530.79,
+      "p95_step_stall_ms": 29.89,
+      "pcie_traffic_mb": 3720.0,
+      "false_prefetches": 0
+    }
+  },
+  "math": {
+    "lookahead_2": {
+      "policy": "cost_aware",
+      "hit_rate_pct": 81.16,
+      "total_stall_ms": 941.38,
+      "p95_step_stall_ms": 36.0,
+      "pcie_traffic_mb": 6424.0,
+      "false_prefetches": 0
+    }
+  },
+  "prose": {
+    "lookahead_2": {
+      "policy": "cost_aware",
+      "hit_rate_pct": 81.54,
+      "total_stall_ms": 922.47,
+      "p95_step_stall_ms": 41.49,
+      "pcie_traffic_mb": 6448.0,
+      "false_prefetches": 5
+    }
+  }
+}

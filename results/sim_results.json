@@ -1,104 +1,418 @@
 {
-  "code": [
-    {
-      "policy": "lru",
-      "hit_rate_pct": 87.87,
-      "total_stall_ms": 606.44,
-      "p95_step_stall_ms": 29.89,
-      "pcie_traffic_mb": 3976.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "lfu",
-      "hit_rate_pct": 88.66,
-      "total_stall_ms": 566.78,
-      "p95_step_stall_ms": 29.89,
-      "pcie_traffic_mb": 3716.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "naive_prefetch",
-      "hit_rate_pct": 87.87,
-      "total_stall_ms": 606.44,
-      "p95_step_stall_ms": 29.89,
-      "pcie_traffic_mb": 3976.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "cost_aware",
-      "hit_rate_pct": 87.87,
-      "total_stall_ms": 606.44,
-      "p95_step_stall_ms": 29.89,
-      "pcie_traffic_mb": 3976.0,
-      "false_prefetches": 0
-    }
-  ],
-  "math": [
-    {
-      "policy": "lru",
-      "hit_rate_pct": 75.55,
-      "total_stall_ms": 1222.03,
-      "p95_step_stall_ms": 37.83,
-      "pcie_traffic_mb": 8012.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "lfu",
-      "hit_rate_pct": 80.4,
-      "total_stall_ms": 979.82,
-      "p95_step_stall_ms": 36.0,
-      "pcie_traffic_mb": 6424.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "naive_prefetch",
-      "hit_rate_pct": 75.55,
-      "total_stall_ms": 1222.03,
-      "p95_step_stall_ms": 37.83,
-      "pcie_traffic_mb": 8012.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "cost_aware",
-      "hit_rate_pct": 75.55,
-      "total_stall_ms": 1222.03,
-      "p95_step_stall_ms": 37.83,
-      "pcie_traffic_mb": 8012.0,
-      "false_prefetches": 0
-    }
-  ],
-  "prose": [
-    {
-      "policy": "lru",
-      "hit_rate_pct": 75.09,
-      "total_stall_ms": 1245.21,
-      "p95_step_stall_ms": 51.86,
-      "pcie_traffic_mb": 8164.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "lfu",
-      "hit_rate_pct": 80.41,
-      "total_stall_ms": 979.21,
-      "p95_step_stall_ms": 51.86,
-      "pcie_traffic_mb": 6420.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "naive_prefetch",
-      "hit_rate_pct": 75.09,
-      "total_stall_ms": 1245.21,
-      "p95_step_stall_ms": 51.86,
-      "pcie_traffic_mb": 8164.0,
-      "false_prefetches": 0
-    },
-    {
-      "policy": "cost_aware",
-      "hit_rate_pct": 75.09,
-      "total_stall_ms": 1245.21,
-      "p95_step_stall_ms": 51.86,
-      "pcie_traffic_mb": 8164.0,
-      "false_prefetches": 0
-    }
-  ]
+  "25pct_fixed": {
+    "code": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 64.94,
+        "total_stall_ms": 1752.21,
+        "p95_step_stall_ms": 44.54,
+        "pcie_traffic_mb": 11488.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 71.04,
+        "total_stall_ms": 1447.16,
+        "p95_step_stall_ms": 36.61,
+        "pcie_traffic_mb": 9488.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 63.39,
+        "total_stall_ms": 1829.69,
+        "p95_step_stall_ms": 43.93,
+        "pcie_traffic_mb": 15804.0,
+        "false_prefetches": 769
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 71.79,
+        "total_stall_ms": 1409.94,
+        "p95_step_stall_ms": 36.61,
+        "pcie_traffic_mb": 9484.0,
+        "false_prefetches": 0
+      }
+    ],
+    "math": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 56.73,
+        "total_stall_ms": 2162.8,
+        "p95_step_stall_ms": 52.47,
+        "pcie_traffic_mb": 14180.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 60.29,
+        "total_stall_ms": 1984.66,
+        "p95_step_stall_ms": 50.64,
+        "pcie_traffic_mb": 13012.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 56.42,
+        "total_stall_ms": 2178.06,
+        "p95_step_stall_ms": 51.25,
+        "pcie_traffic_mb": 18724.0,
+        "false_prefetches": 793
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 61.06,
+        "total_stall_ms": 1946.22,
+        "p95_step_stall_ms": 50.64,
+        "pcie_traffic_mb": 13020.0,
+        "false_prefetches": 1
+      }
+    ],
+    "prose": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 49.62,
+        "total_stall_ms": 2517.88,
+        "p95_step_stall_ms": 62.84,
+        "pcie_traffic_mb": 16508.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 54.0,
+        "total_stall_ms": 2298.86,
+        "p95_step_stall_ms": 52.47,
+        "pcie_traffic_mb": 15072.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 48.38,
+        "total_stall_ms": 2580.11,
+        "p95_step_stall_ms": 61.01,
+        "pcie_traffic_mb": 22000.0,
+        "false_prefetches": 975
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 55.05,
+        "total_stall_ms": 2246.39,
+        "p95_step_stall_ms": 48.81,
+        "pcie_traffic_mb": 15256.0,
+        "false_prefetches": 47
+      }
+    ]
+  },
+  "50pct_fixed": {
+    "code": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 87.87,
+        "total_stall_ms": 606.44,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 3976.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 88.66,
+        "total_stall_ms": 566.78,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 3716.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 85.33,
+        "total_stall_ms": 733.34,
+        "p95_step_stall_ms": 28.06,
+        "pcie_traffic_mb": 6412.0,
+        "false_prefetches": 231
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 89.38,
+        "total_stall_ms": 530.79,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 3720.0,
+        "false_prefetches": 0
+      }
+    ],
+    "math": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 75.55,
+        "total_stall_ms": 1222.03,
+        "p95_step_stall_ms": 37.83,
+        "pcie_traffic_mb": 8012.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 80.4,
+        "total_stall_ms": 979.82,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 6424.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 75.21,
+        "total_stall_ms": 1239.11,
+        "p95_step_stall_ms": 38.44,
+        "pcie_traffic_mb": 10608.0,
+        "false_prefetches": 318
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 81.16,
+        "total_stall_ms": 941.38,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 6424.0,
+        "false_prefetches": 0
+      }
+    ],
+    "prose": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 75.09,
+        "total_stall_ms": 1245.21,
+        "p95_step_stall_ms": 51.86,
+        "pcie_traffic_mb": 8164.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 80.41,
+        "total_stall_ms": 979.21,
+        "p95_step_stall_ms": 51.86,
+        "pcie_traffic_mb": 6420.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 70.92,
+        "total_stall_ms": 1453.26,
+        "p95_step_stall_ms": 47.59,
+        "pcie_traffic_mb": 12652.0,
+        "false_prefetches": 487
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 81.54,
+        "total_stall_ms": 922.47,
+        "p95_step_stall_ms": 41.49,
+        "pcie_traffic_mb": 6448.0,
+        "false_prefetches": 5
+      }
+    ]
+  },
+  "75pct_fixed": {
+    "code": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 91.46,
+        "total_stall_ms": 427.07,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 2800.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 91.46,
+        "total_stall_ms": 427.07,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 2800.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 92.44,
+        "total_stall_ms": 377.65,
+        "p95_step_stall_ms": 28.06,
+        "pcie_traffic_mb": 3076.0,
+        "false_prefetches": 1
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 92.19,
+        "total_stall_ms": 390.46,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 2800.0,
+        "false_prefetches": 0
+      }
+    ],
+    "math": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 90.22,
+        "total_stall_ms": 488.69,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 3204.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 90.21,
+        "total_stall_ms": 489.3,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 3208.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 88.83,
+        "total_stall_ms": 558.24,
+        "p95_step_stall_ms": 31.73,
+        "pcie_traffic_mb": 4940.0,
+        "false_prefetches": 133
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 90.98,
+        "total_stall_ms": 450.86,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 3208.0,
+        "false_prefetches": 0
+      }
+    ],
+    "prose": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 88.65,
+        "total_stall_ms": 567.39,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 3720.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 88.88,
+        "total_stall_ms": 555.8,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 3644.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 89.26,
+        "total_stall_ms": 536.89,
+        "p95_step_stall_ms": 32.95,
+        "pcie_traffic_mb": 4908.0,
+        "false_prefetches": 137
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 90.0,
+        "total_stall_ms": 499.67,
+        "p95_step_stall_ms": 35.39,
+        "pcie_traffic_mb": 3660.0,
+        "false_prefetches": 4
+      }
+    ]
+  },
+  "50pct_shrinking_vram": {
+    "code": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 86.76,
+        "total_stall_ms": 661.96,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 4340.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 87.79,
+        "total_stall_ms": 610.1,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 4000.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 84.16,
+        "total_stall_ms": 791.91,
+        "p95_step_stall_ms": 28.06,
+        "pcie_traffic_mb": 6888.0,
+        "false_prefetches": 246
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 88.76,
+        "total_stall_ms": 561.9,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 3924.0,
+        "false_prefetches": 0
+      }
+    ],
+    "math": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 74.17,
+        "total_stall_ms": 1290.97,
+        "p95_step_stall_ms": 37.83,
+        "pcie_traffic_mb": 8464.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 79.63,
+        "total_stall_ms": 1018.26,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 6676.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 74.44,
+        "total_stall_ms": 1277.55,
+        "p95_step_stall_ms": 37.83,
+        "pcie_traffic_mb": 10948.0,
+        "false_prefetches": 332
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 80.4,
+        "total_stall_ms": 979.82,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 6676.0,
+        "false_prefetches": 0
+      }
+    ],
+    "prose": [
+      {
+        "policy": "lru",
+        "hit_rate_pct": 73.69,
+        "total_stall_ms": 1314.77,
+        "p95_step_stall_ms": 51.86,
+        "pcie_traffic_mb": 8620.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "lfu",
+        "hit_rate_pct": 79.04,
+        "total_stall_ms": 1047.54,
+        "p95_step_stall_ms": 51.86,
+        "pcie_traffic_mb": 6868.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "naive_prefetch",
+        "hit_rate_pct": 69.34,
+        "total_stall_ms": 1532.57,
+        "p95_step_stall_ms": 47.59,
+        "pcie_traffic_mb": 13300.0,
+        "false_prefetches": 511
+      },
+      {
+        "policy": "cost_aware",
+        "hit_rate_pct": 80.37,
+        "total_stall_ms": 981.04,
+        "p95_step_stall_ms": 41.49,
+        "pcie_traffic_mb": 6836.0,
+        "false_prefetches": 6
+      }
+    ]
+  }
 }
