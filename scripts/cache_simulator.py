@@ -44,7 +44,7 @@ class ExpertCacheSimulator:
 
     def _insert(self, key, step: int, policy: str):
         if len(self.cache) >= self.capacity:
-            if policy in ("lfu", "cost_aware"):
+            if policy in ("lfu", "cost_aware", "cost_aware_minimax"):
                 victim = min(self.cache.keys(), key=lambda k: (self.freq[k], self.cache[k]))
                 del self.cache[victim]
             else:
@@ -166,6 +166,27 @@ def run_policy(trace_steps, capacity: int, transfer_ms: float, policy: str, shri
                     v_score = p_e * transfer_ms - t_unhidden - wasted_cost - t_regret
                     if v_score > 0:
                         sim.prefetch(key, step, policy="cost_aware")
+            elif policy == "cost_aware_minimax":
+                # Minimax (worst-case / distributionally robust) cost-aware prefetching:
+                # Uses conservative lower bound on hit probability and upper bound on victim regret.
+                total_obs = max(sum(recent_history.values()), 1)
+                preds = predictor.predict(l, experts, top_k=4)
+                for target_l, e_f, d, p_e in preds:
+                    key = (target_l, e_f)
+                    if key in sim.cache:
+                        continue
+                    p_low = max(0.0, p_e - 0.15)
+                    t_unhidden = max(0.0, transfer_ms - d * t_compute_layer_ms)
+                    wasted_cost = lambda_w * (1.0 - p_low) * expert_size_bytes
+                    t_regret = 0.0
+                    if len(sim.cache) >= sim.capacity:
+                        victim = min(sim.cache.keys(), key=lambda k: (sim.freq[k], sim.cache[k]))
+                        p_victim = min(1.0, (recent_history[victim] / total_obs) * 16.0)
+                        p_victim_high = min(1.0, p_victim * 1.5)
+                        t_regret = p_victim_high * transfer_ms
+                    v_score = p_low * transfer_ms - t_unhidden - wasted_cost - t_regret
+                    if v_score > 0:
+                        sim.prefetch(key, step, policy="cost_aware_minimax")
 
         sim.step_stalls.append(step_stall)
 
@@ -220,7 +241,7 @@ def main():
             print(f"{'Policy':<16} | {'Hit%':>6} | {'TotalStall(ms)':>14} | {'P95Stall(ms)':>12} | {'PCIe(MB)':>9} | {'FalsePref':>9}")
             print("-" * 78)
             domain_res = []
-            for pol in ["lru", "lfu", "naive_prefetch", "cost_aware"]:
+            for pol in ["lru", "lfu", "naive_prefetch", "cost_aware", "cost_aware_minimax"]:
                 res = run_policy(steps, cap, transfer_ms, pol, shrink_per_step=shrink)
                 domain_res.append(res)
                 print(f"{res['policy']:<16} | {res['hit_rate_pct']:>5.1f}% | {res['total_stall_ms']:>14.1f} | {res['p95_step_stall_ms']:>12.1f} | {res['pcie_traffic_mb']:>9.1f} | {res['false_prefetches']:>9}")

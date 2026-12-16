@@ -103,7 +103,7 @@ def main():
         for name, traces in [("wikitext2", wt_traces), ("gsm8k", gsm_traces), ("humaneval", code_traces)]:
             res_list = []
             print(f"--- {name} ---")
-            for pol in ["lru", "lfu", "naive_prefetch", "cost_aware"]:
+            for pol in ["lru", "lfu", "naive_prefetch", "cost_aware", "cost_aware_minimax"]:
                 r = run_policy(traces, cap, transfer_ms, pol, shrink_per_step=shrink)
                 res_list.append(r)
                 print(f"{pol:<16} | Hit%: {r['hit_rate_pct']:>5.1f}% | Stall: {r['total_stall_ms']:>7.1f} ms | FalsePref: {r['false_prefetches']}")

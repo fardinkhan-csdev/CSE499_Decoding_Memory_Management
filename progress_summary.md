@@ -40,6 +40,18 @@
    - **4-bit All-on-GPU Upper-Bound Baseline (`bitsandbytes`):**
      - **201.36 ms/tok (4.97 tok/s)** for 24 tokens.
 
+5. **Minimax vs. Non-Minimax Cost-Aware Comparison (`cost_aware_minimax` vs. `cost_aware`):**
+   - `cost_aware_minimax` uses a distributionally robust lower bound on hit probability ($P_{\text{low}} = \max(0, P(e) - 0.15)$) and worst-case victim regret ($1.5\times$ victim reuse).
+   - **Real Benchmarks (`results/real_benchmark_results.json`):**
+     - **25% Fixed (`cap=256`):**
+       - `wikitext2`: `52.8%` vs `52.9%` hit rate | `2356.8 ms` vs `2351.9 ms` stall | **2 vs 24** false prefetches.
+       - `gsm8k`: `46.9%` vs `47.1%` hit rate | `2653.3 ms` vs `2641.7 ms` stall | **39 vs 69** false prefetches.
+       - `humaneval`: `63.3%` vs `63.3%` hit rate | `1834.6 ms` vs `1833.3 ms` stall | **2 vs 4** false prefetches.
+     - **50% Fixed (`cap=512`):** `gsm8k` false prefetches **10 vs 16** (`72.1%` vs `72.2%` hit rate); `wikitext2` & `humaneval` both **0** FP.
+     - **50% Shrinking VRAM (`shrink=0.5/step`):** `gsm8k` false prefetches **10 vs 16** (`70.7%` vs `70.7%` hit rate).
+   - **Simulator Sweep (`results/sim_results.json`):**
+     - At **25% Fixed (`prose`)**: `cost_aware_minimax` cuts false prefetches by **55%** (**21 vs 47**) and PCIe traffic by `104 MB` (`15152.0` vs `15256.0 MB`) with `54.9%` vs `55.0%` hit rate.
+
 ---
 
 ## 2. Remaining (Team / Kaggle)

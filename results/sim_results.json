@@ -32,6 +32,14 @@
         "p95_step_stall_ms": 36.61,
         "pcie_traffic_mb": 9484.0,
         "false_prefetches": 0
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 71.79,
+        "total_stall_ms": 1409.94,
+        "p95_step_stall_ms": 36.61,
+        "pcie_traffic_mb": 9484.0,
+        "false_prefetches": 0
       }
     ],
     "math": [
@@ -66,6 +74,14 @@
         "p95_step_stall_ms": 50.64,
         "pcie_traffic_mb": 13020.0,
         "false_prefetches": 1
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 61.01,
+        "total_stall_ms": 1948.66,
+        "p95_step_stall_ms": 50.64,
+        "pcie_traffic_mb": 13016.0,
+        "false_prefetches": 0
       }
     ],
     "prose": [
@@ -100,6 +116,14 @@
         "p95_step_stall_ms": 48.81,
         "pcie_traffic_mb": 15256.0,
         "false_prefetches": 47
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 54.91,
+        "total_stall_ms": 2253.71,
+        "p95_step_stall_ms": 50.03,
+        "pcie_traffic_mb": 15152.0,
+        "false_prefetches": 21
       }
     ]
   },
@@ -131,6 +155,14 @@
       },
       {
         "policy": "cost_aware",
+        "hit_rate_pct": 89.38,
+        "total_stall_ms": 530.79,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 3720.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "cost_aware_minimax",
         "hit_rate_pct": 89.38,
         "total_stall_ms": 530.79,
         "p95_step_stall_ms": 29.89,
@@ -170,6 +202,14 @@
         "p95_step_stall_ms": 36.0,
         "pcie_traffic_mb": 6424.0,
         "false_prefetches": 0
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 81.13,
+        "total_stall_ms": 943.21,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 6424.0,
+        "false_prefetches": 0
       }
     ],
     "prose": [
@@ -204,6 +244,14 @@
         "p95_step_stall_ms": 41.49,
         "pcie_traffic_mb": 6448.0,
         "false_prefetches": 5
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 81.32,
+        "total_stall_ms": 933.45,
+        "p95_step_stall_ms": 41.49,
+        "pcie_traffic_mb": 6444.0,
+        "false_prefetches": 4
       }
     ]
   },
@@ -235,6 +283,14 @@
       },
       {
         "policy": "cost_aware",
+        "hit_rate_pct": 92.19,
+        "total_stall_ms": 390.46,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 2800.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "cost_aware_minimax",
         "hit_rate_pct": 92.19,
         "total_stall_ms": 390.46,
         "p95_step_stall_ms": 29.89,
@@ -274,6 +330,14 @@
         "p95_step_stall_ms": 36.0,
         "pcie_traffic_mb": 3208.0,
         "false_prefetches": 0
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 90.94,
+        "total_stall_ms": 452.69,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 3208.0,
+        "false_prefetches": 0
       }
     ],
     "prose": [
@@ -308,6 +372,14 @@
         "p95_step_stall_ms": 35.39,
         "pcie_traffic_mb": 3660.0,
         "false_prefetches": 4
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 89.82,
+        "total_stall_ms": 508.82,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 3660.0,
+        "false_prefetches": 4
       }
     ]
   },
@@ -339,6 +411,14 @@
       },
       {
         "policy": "cost_aware",
+        "hit_rate_pct": 88.76,
+        "total_stall_ms": 561.9,
+        "p95_step_stall_ms": 29.89,
+        "pcie_traffic_mb": 3924.0,
+        "false_prefetches": 0
+      },
+      {
+        "policy": "cost_aware_minimax",
         "hit_rate_pct": 88.76,
         "total_stall_ms": 561.9,
         "p95_step_stall_ms": 29.89,
@@ -378,6 +458,14 @@
         "p95_step_stall_ms": 36.0,
         "pcie_traffic_mb": 6676.0,
         "false_prefetches": 0
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 80.36,
+        "total_stall_ms": 981.65,
+        "p95_step_stall_ms": 36.0,
+        "pcie_traffic_mb": 6676.0,
+        "false_prefetches": 0
       }
     ],
     "prose": [
@@ -412,6 +500,14 @@
         "p95_step_stall_ms": 41.49,
         "pcie_traffic_mb": 6836.0,
         "false_prefetches": 6
+      },
+      {
+        "policy": "cost_aware_minimax",
+        "hit_rate_pct": 80.16,
+        "total_stall_ms": 991.41,
+        "p95_step_stall_ms": 41.49,
+        "pcie_traffic_mb": 6828.0,
+        "false_prefetches": 4
       }
     ]
   }
