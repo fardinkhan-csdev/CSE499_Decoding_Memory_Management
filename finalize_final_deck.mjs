@@ -6,9 +6,9 @@ import { PresentationFile } from 'file:///C:/Program%20Files/WindowsApps/OpenAI.
 const workspaceDir = path.resolve('.');
 const SKILL_DIR = 'C:/Users/Fardin Khan/.codex/plugins/cache/openai-primary-runtime/presentations/26.1218.11356/skills/presentations';
 const RUNTIME_PYTHON = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1218-836-0_26.1218.836.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe';
-const candidatePath = path.join(workspaceDir, '.presentation-draft', 'minimax-edited.pptx');
-const finalPath = path.join(workspaceDir, 'final_submission', 'CSE499_Final_Presentation_MiniMax_Updated.pptx');
-const stagingDir = path.join(workspaceDir, '.codex-finalizer-minimax');
+const candidatePath = path.join(workspaceDir, '.presentation-draft', 'final-no-synthetic-runtime.pptx');
+const finalPath = path.join(workspaceDir, 'final_submission', 'CSE499_Final_Presentation_Clean_v2.pptx');
+const stagingDir = path.join(workspaceDir, '.codex-finalizer-clean-v2');
 await fs.mkdir(stagingDir, { recursive: true });
 await fs.mkdir(path.dirname(finalPath), { recursive: true });
 
@@ -33,6 +33,6 @@ const result = await finalizePresentation({
   layoutArgs: ['--expected-slide-size-emu', '12192000,6858000', '--validate-bullet-geometry', ...requirements.layoutArgs],
   fontPolicy: { basis: 'design', families: ['Arial'] },
   verifyArtifactToolImport: true,
-  receiptPath: path.join(stagingDir, 'CSE499_Final_Presentation_MiniMax_Updated.validation.json'),
+  receiptPath: path.join(stagingDir, 'CSE499_Final_Presentation_Clean_v2.validation.json'),
 });
 console.log(JSON.stringify(result, null, 2));

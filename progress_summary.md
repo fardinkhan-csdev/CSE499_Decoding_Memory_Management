@@ -32,15 +32,7 @@
      - **75% Fixed:** `code` **92.2%**, `math` **91.0%**, `prose` **90.0%**.
      - **50% Shrinking VRAM (`shrink=0.5/step`):** `code` **88.8%**, `math` **80.4%**, `prose` **80.4%**.
 
-4. **Real GPU Runtime & Upper-Bound Baseline (`results/runtime_benchmark.json`, `results/quant_baseline.json`):**
-   - **Async CUDA Runtime Prototype (`float16` offloaded, 24 tokens):**
-     - `on_demand`: 0.0% hit rate, 2289.45 ms/tok (0.44 tok/s), 4.96 GB peak VRAM.
-     - `lru`: 95.83% hit rate, 2513.26 ms/tok (0.40 tok/s), 4.96 GB peak VRAM.
-     - `cost_aware`: **96.81% hit rate**, 2645.03 ms/tok (0.38 tok/s), 4.96 GB peak VRAM, 30 async prefetches.
-   - **4-bit All-on-GPU Upper-Bound Baseline (`bitsandbytes`):**
-     - **201.36 ms/tok (4.97 tok/s)** for 24 tokens.
-
-5. **Minimax vs. Non-Minimax Cost-Aware Comparison (`cost_aware_minimax` vs. `cost_aware`):**
+4. **Minimax vs. Standard Cost-Aware Comparison (`cost_aware_minimax` vs. `cost_aware`):**
    - `cost_aware_minimax` uses a distributionally robust lower bound on hit probability ($P_{\text{low}} = \max(0, P(e) - 0.15)$) and worst-case victim regret ($1.5\times$ victim reuse).
    - **Real Benchmarks (`results/real_benchmark_results.json`):**
      - **25% Fixed (`cap=256`):**
@@ -51,6 +43,12 @@
      - **50% Shrinking VRAM (`shrink=0.5/step`):** `gsm8k` false prefetches **10 vs 16** (`70.7%` vs `70.7%` hit rate).
    - **Simulator Sweep (`results/sim_results.json`):**
      - At **25% Fixed (`prose`)**: `cost_aware_minimax` cuts false prefetches by **55%** (**21 vs 47**) and PCIe traffic by `104 MB` (`15152.0` vs `15256.0 MB`) with `54.9%` vs `55.0%` hit rate.
+
+### Evidence boundary
+
+Only the router-trace benchmarks in `results/real_benchmark_results.json` and the budget sweeps in `results/sim_results.json` are research evidence. The earlier async runtime prototype used a hard-coded synthetic expert pattern rather than replaying the real router traces; it has been removed from the active project and its numbers should not be used in the report or presentation.
+
+The project targets CPU-RAM → GPU-VRAM expert offloading on the RTX 5060 laptop. SSD-backed MFlashKV is external related work, not an implemented or evaluated laptop system here. See [MFlashKV](https://arxiv.org/abs/2612.09588), published 6 December 2026, for that separate design.
 
 ---
 

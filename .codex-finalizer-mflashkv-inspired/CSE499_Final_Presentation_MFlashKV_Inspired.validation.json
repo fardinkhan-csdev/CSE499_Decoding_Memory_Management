@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "presentation-finalization.v1",
+  "finalSha256": "9e7448e076b0089ffa0d07849ec4488e55a03d0338c533298f308a6cfa7ee609",
+  "byteCount": 67061,
+  "packageIntegrity": {
+    "chart_count": 0,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 8,
+    "relationship_part_count": 26,
+    "slide_count": 8,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 207,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 207
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    },
+    "semantic_headings_checked_by_slide": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2
+    },
+    "slide_count": 8,
+    "slide_size_in": [
+      13.3333,
+      7.5
+    ],
+    "speaker_notes_slides_checked": 8,
+    "subtitle_rules": {
+      "checked_slides": 8,
+      "matched_rules": [
+        {
+          "basis": "explicit_user_request",
+          "bounds": [
+            0.05,
+            0.23333,
+            0.9,
+            0
+          ],
+          "inherited": false,
+          "layout": "Blank",
+          "object_id": "4",
+          "owner": "ppt/slides/slide2.xml",
+          "slide": 2
+        },
+        {
+          "basis": "explicit_user_request",
+          "bounds": [
+            0.05,
+            0.23333,
+            0.9,
+            0
+          ],
+          "inherited": false,
+          "layout": "Blank",
+          "object_id": "4",
+          "owner": "ppt/slides/slide3.xml",
+          "slide": 3
+        },
+        {
+          "basis": "explicit_user_request",
+          "bounds": [
+            0.05,
+            0.23333,
+            0.9,
+            0
+          ],
+          "inherited": false,
+          "layout": "Blank",
+          "object_id": "4",
+          "owner": "ppt/slides/slide4.xml",
+          "slide": 4
+        },
+        {
+          "basis": "explicit_user_request",
+          "bounds": [
+            0.05,
+            0.23333,
+            0.9,
+            0
+          ],
+          "inherited": false,
+          "layout": "Blank",
+          "object_id": "4",
+          "owner": "ppt/slides/slide5.xml",
+          "slide": 5
+        },
+        {
+          "basis": "explicit_user_request",
+          "bounds": [
+            0.05,
+            0.23333,
+            0.9,
+            0
+          ],
+          "inherited": false,
+          "layout": "Blank",
+          "object_id": "4",
+          "owner": "ppt/slides/slide6.xml",
+          "slide": 6
+        },
+        {
+          "basis": "explicit_user_request",
+          "bounds": [
+            0.05,
+            0.23333,
+            0.9,
+            0
+          ],
+          "inherited": false,
+          "layout": "Blank",
+          "object_id": "4",
+          "owner": "ppt/slides/slide7.xml",
+          "slide": 7
+        },
+        {
+          "basis": "explicit_user_request",
+          "bounds": [
+            0.05,
+            0.23333,
+            0.9,
+            0
+          ],
+          "inherited": false,
+          "layout": "Blank",
+          "object_id": "4",
+          "owner": "ppt/slides/slide8.xml",
+          "slide": 8
+        }
+      ],
+      "passed": true,
+      "performed": true,
+      "template_sha256": null
+    },
+    "warning_count": 0,
+    "warnings": [],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 207,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 207
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    }
+  },
+  "coverOmissionRequestSha256": "c531f3a4fae3362c959fcb27cb9382a5cf5aa600103fb7eb1f3c244d072a50d5",
+  "subtitleRuleRequestSha256": "fd8aeaa91b85000a1d47d5b39fdc249f2c442f79b3fb20519717ff75248be26b",
+  "fontSelection": {
+    "basis": "design",
+    "approvedFamilies": [
+      "Arial"
+    ],
+    "scriptFonts": {},
+    "userRequestQuoteSha256": null,
+    "referenceSha256": null,
+    "referenceFontsVerifiedInEncodedText": false,
+    "chart_workbook_text_uses": {},
+    "checked_text_script_count": 207,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Arial"
+    ],
+    "observed_font_use_counts": {
+      "Arial": 207
+    },
+    "passed": true,
+    "performed": true,
+    "primary_font_families": [
+      "Arial"
+    ],
+    "size_grid": {
+      "increment_pt": 0.5,
+      "nonconforming_uses": 0,
+      "passed": true,
+      "preserved_source_uses": 0
+    }
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 8,
+    "sha256": "9e7448e076b0089ffa0d07849ec4488e55a03d0338c533298f308a6cfa7ee609",
+    "runtimeNodeModules": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1218-836-0_26.1218.836.0_x64__3k8sg7r9htsxt\\dependencies\\node\\node_modules",
+    "nodeExecutable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1218-836-0_26.1218.836.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe"
+  },
+  "nativeTableArithmetic": {
+    "performed": true,
+    "checked_column_count": 0,
+    "checks": [],
+    "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+    "eligible_table_count": 0,
+    "finding_count": 0,
+    "findings": [],
+    "native_table_count": 0,
+    "passed": true,
+    "schema_version": "presentation-native-table-arithmetic.v1",
+    "skipped_tables": [],
+    "slide_count": 8,
+    "warning_count": 0,
+    "warnings": []
+  },
+  "nativeChartTitles": {
+    "performed": true,
+    "checks": [],
+    "finding_count": 0,
+    "findings": [],
+    "native_chart_count": 0,
+    "native_powerpoint_verified": false,
+    "passed": true,
+    "presentation_sha256": "9e7448e076b0089ffa0d07849ec4488e55a03d0338c533298f308a6cfa7ee609",
+    "review_items": [],
+    "schema_version": "presentation-native-chart-titles.v1",
+    "slide_count": 8,
+    "source_text_emitted": false,
+    "unresolved_linked_title_count": 0
+  },
+  "sourceDerivedPolicyFlags": [
+    "--expected-slide-size-emu",
+    "12192000,6858000",
+    "--validate-bullet-geometry",
+    "--cover-role",
+    "none",
+    "--expected-slide-count",
+    "8",
+    "--require-semantic-heading-punctuation",
+    "--approved-font-family",
+    "Arial",
+    "--check-subtitle-rules",
+    "--requested-subtitle-rule-slide",
+    "2",
+    "--requested-subtitle-rule-slide",
+    "3",
+    "--requested-subtitle-rule-slide",
+    "4",
+    "--requested-subtitle-rule-slide",
+    "5",
+    "--requested-subtitle-rule-slide",
+    "6",
+    "--requested-subtitle-rule-slide",
+    "7",
+    "--requested-subtitle-rule-slide",
+    "8"
+  ],
+  "nativeChartValidation": {
+    "detectedOwnerSlides": [],
+    "detectedChartCount": 0,
+    "targetApplication": "portable",
+    "sourceChartOwnersExplicitlyDeclared": true,
+    "validatorRan": false,
+    "passed": true
+  }
+}

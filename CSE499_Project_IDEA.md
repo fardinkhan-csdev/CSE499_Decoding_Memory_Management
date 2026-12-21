@@ -80,3 +80,7 @@ $$\text{benefit}(e) > \text{cost}(e)$$
 - **Weeks ? — Simulator & Baselines:** Build trace-driven cache simulator; implement LRU, LFU, Static Hot, and Naive Prefetch baselines.
 - **Weeks ? — Cost-Aware Policy:** Implement & tune unified benefit–cost policy; evaluate under fixed and shrinking VRAM budgets.
 - **Weeks ? — Prototype & Defense:** Stretch goal: async CUDA stream prototype (`non_blocking=True`) + final report & defense.
+
+## Evidence and scope note
+
+The authoritative evaluation is trace-driven: real OLMoE router traces, measured pinned-memory PCIe latency, fixed and shrinking cache budgets, and comparisons among LRU, LFU, naive prefetch, standard cost-aware, and robust cost-aware policies. A prior synthetic runtime test with hard-coded expert activity is excluded from results. SSD-backed MFlashKV is related work, not an implemented target for this Windows RTX 5060 laptop ([MFlashKV](https://arxiv.org/abs/2612.09588), published 6 December 2026).
